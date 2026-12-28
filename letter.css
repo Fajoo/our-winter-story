@@ -1,0 +1,80 @@
+/* The timer and the new year share a slot so the seal never moves on unlock. */
+main{overflow:clip}
+body{overflow-x:clip}
+.countdown{position:relative;margin-top:calc(5.5 * var(--unit))}
+#clock{margin:0;perspective:700px}
+#year{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden}
+#year span{display:flex;width:calc(34 * var(--unit))}
+#year canvas{width:100%;filter:drop-shadow(0 4px #a4424a) drop-shadow(0 4px #251128) drop-shadow(0 0 16px #ff8e4840)}
+#year:before,#year:after{
+ content:'';position:absolute;top:50%;height:2px;left:2%;width:18%;
+ background:linear-gradient(90deg,transparent,#ffbf69)
+}
+#year:after{left:auto;right:2%;rotate:180deg}
+
+
+
+#instructions{position:relative;display:grid;place-items:center}
+#instructions>*{grid-area:1/1}
+.ready #status{visibility:hidden}
+#hint{
+ padding:8px 0;
+ color:#ffebc1;white-space:nowrap;font-weight:600;
+ font-size:clamp(16px,2.2svh,23px);pointer-events:none;
+ text-shadow:0 2px 3px #0e0418,0 0 7px #130a1b,0 0 14px #130a1b
+}
+#hint,#lift{visibility:hidden}
+.ready #hint,.ready #lift{visibility:visible}
+#lift{position:absolute;left:50%;translate:-50% 0;bottom:110%;color:#ffe49e;filter:drop-shadow(0 0 6px #ff964c)}
+#lift svg{width:26px;height:20px;stroke-width:3px;stroke-linecap:butt;animation:lift 1.65s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(3px);opacity:.5}52%{transform:translateY(-6px);opacity:1}}
+#mail{user-select:none;-webkit-user-select:none;touch-action:none;outline-offset:12px;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#mail *{pointer-events:none}
+#mail:before{pointer-events:none}
+#float,#hinge,#halo{position:absolute;inset:0}
+#mail,#paper{perspective:1050px}
+#paper{transform-origin:50% 56%}
+#hinge{z-index:4;transform-style:preserve-3d;transform-origin:50% 4%}
+#hinge canvas{backface-visibility:hidden}
+#lining{transform:rotateY(180deg)}
+#peek{
+ position:absolute;z-index:2;top:6%;left:6%;width:88%;
+ border:2px solid #ffc27c;box-shadow:0 0 0 2px #3d1633,0 3px 12px #280c1b66;
+ background:#361932;padding:1%;visibility:hidden
+}
+#peek img{display:block;width:100%;height:auto}
+#pocket{z-index:3;filter:drop-shadow(0 -2px 2px #49132c44)}
+#halo{
+ z-index:5;opacity:0;background:radial-gradient(ellipse at 50% 56%,#ffb04fa6,transparent 51%);
+ mix-blend-mode:screen
+}
+#seal{z-index:6;transform-origin:50% 56%;filter:drop-shadow(0 4px 2px #52072d55)}
+#flash{z-index:7;pointer-events:none}
+#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 54%,#42122c40,#100a21bb)}
+.ready #mail{cursor:grab}
+.dragging #mail{cursor:grabbing}
+.dragging #lift{visibility:hidden}
+.dragging{user-select:none;-webkit-user-select:none}
+.dragging #hint:after,.dragging #hint:before{
+ content:'';position:absolute;top:calc(50% - 4px);width:8px;height:8px;rotate:45deg;
+ background:#ffbe69;box-shadow:0 0 13px #ffbd55
+}
+.dragging #hint:before{left:-20px}
+.dragging #hint:after{right:-20px}
+.dragging.enough #hint{color:#ffd47d}
+.opened #instructions,.opened #lift{visibility:hidden}
+.opened #hint{visibility:hidden}
+article{transform-origin:50% 50%}
+.note{transform-origin:50% 0}
+@media(max-height:550px){
+ #lift{bottom:102%}
+ #lift svg{width:18px}
+ main{min-height:100svh;gap:6svh;padding:58px 0 36px}
+ #stage{gap:3.4svh}
+ #hint{font-size:13px}
+}
+@media(max-width:600px){
+ #hint{font-size:15px}
+ 
+}
+@media(prefers-reduced-motion:reduce){#lift svg{animation:none}}
